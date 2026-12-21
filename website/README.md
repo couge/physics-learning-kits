@@ -1,0 +1,25 @@
+# Physics Library website
+
+This is a static website prepared for GitHub Pages. The pages are served from this `website/` directory by the repository's Pages workflow.
+
+## Add a PDF
+
+1. Add the PDF to [`pdfs/`](./pdfs/).
+2. Add an entry to [`library.json`](./library.json), using the example in [`pdfs/README.md`](./pdfs/README.md).
+3. Commit both files to the default branch. The GitHub Actions workflow publishes the update.
+
+The website cannot store uploads on its own. Its **Add a PDF** links open GitHub's upload page, where an authorized contributor can add and commit files to the repository.
+
+## Enable GitHub Pages
+
+In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. Each push to `main` then publishes the contents of this folder.
+
+## Preview locally
+
+From the repository root, run a local static server, for example:
+
+```sh
+python3 -m http.server 8000 --directory website
+```
+
+Then open `http://localhost:8000`.
