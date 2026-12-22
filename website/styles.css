@@ -86,12 +86,12 @@ input {
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 34px;
+  gap: clamp(10px, 2.4vw, 34px);
 }
 
 .header-nav > a {
   color: #59635c;
-  font-size: 13px;
+  font-size: clamp(10px, 1vw, 13px);
   text-decoration: none;
   transition: color 160ms ease;
 }
@@ -1108,11 +1108,13 @@ h1 span {
   }
 
   .header-nav {
-    gap: 16px;
+    gap: 10px;
   }
 
   .header-nav > a {
-    display: none;
+    display: inline-block;
+    font-size: 10px;
+    white-space: nowrap;
   }
 
   .hero {
