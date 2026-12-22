@@ -13,11 +13,11 @@ Each entry uses this format:
   "description": "A concise guide to position, velocity, and acceleration.",
   "file": "pdfs/introduction-to-motion.pdf",
   "size": "12 pages",
-  "updated": "2026-12-21"
+  "updated": "2026-12-21T14:30:00-05:00"
 }
 ```
 
-The `category` must be `homework`, `quiz`, or `exam`. The `subcategory` must be a Young & Freedman chapter ID from `chapter-0` through `chapter-44`. The `file` path is relative to the website folder. Use a `.pdf` file and keep its path inside `pdfs/`. The `size` field is optional. Add an ISO date such as `2026-12-21` in `updated` to include the entry in the three most recent updates. Commit the PDF and `library.json` together; GitHub Pages will publish them when the workflow runs.
+The `category` must be `homework`, `quiz`, or `exam`. The `subcategory` must be a Young & Freedman chapter ID from `chapter-0` through `chapter-44`. The `file` path is relative to the website folder. Use a `.pdf` file and keep its path inside `pdfs/`. The `size` field is optional. Add an ISO timestamp such as `2026-12-21T14:30:00-05:00` in `updated` to include the entry in the three most recent updates with hour-and-minute precision. Commit the PDF and `library.json` together; GitHub Pages will publish them when the workflow runs.
 
 For quizzes and tests, always keep questions and answers in separate PDF files. Add a separate library entry for each file, and make the answer-key title explicit.
 

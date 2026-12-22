@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="View scores for active Physics Library users.">
+    <meta name="theme-color" content="#f5f3ed">
+    <title>Billboard — Physics Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+    <script src="billboard.js" defer></script>
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Physics Library home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.3" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.3" stroke="currentColor" stroke-width="1.5" transform="rotate(60 16 16)"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.3" stroke="currentColor" stroke-width="1.5" transform="rotate(120 16 16)"/>
+          </svg>
+        </span>
+        <span>PHYSICS<span class="brand-light">LIBRARY</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#library">Library</a>
+        <a href="billboard.html" aria-current="page">Billboard</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+
+    <main class="billboard-page">
+      <section class="billboard-heading" aria-labelledby="billboard-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> ACTIVE USERS</p>
+        <h1 id="billboard-title">Billboard<span>.</span></h1>
+        <p>Scores for the active Physics Library community.</p>
+      </section>
+
+      <section class="billboard-section" aria-labelledby="scores-title">
+        <div class="billboard-toolbar">
+          <h2 id="scores-title">Current scores</h2>
+          <p id="score-status" role="status" aria-live="polite">Loading scores...</p>
+        </div>
+        <div class="score-table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">User</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody id="score-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html" aria-label="Physics Library home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.3" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.3" stroke="currentColor" stroke-width="1.5" transform="rotate(60 16 16)"/>
+            <ellipse cx="16" cy="16" rx="12" ry="5.3" stroke="currentColor" stroke-width="1.5" transform="rotate(120 16 16)"/>
+          </svg>
+        </span>
+        <span>PHYSICS<span class="brand-light">LIBRARY</span></span>
+      </a>
+      <span class="footer-caption">A little more curious, every day.</span>
+      <a class="back-to-top" href="#top" aria-label="Back to top">BACK TO TOP ↑</a>
+    </footer>
+  </body>
+</html>

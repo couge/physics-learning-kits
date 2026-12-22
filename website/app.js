@@ -218,7 +218,7 @@ function renderChapterPrompt() {
   const title = document.createElement("h3");
   title.textContent = "Select a chapter first.";
   const description = document.createElement("p");
-  description.textContent = "Choose a Young & Freedman chapter above to view its resources.";
+  description.textContent = "Choose any chapter above to view its resources.";
   state.append(mark, title, description);
   libraryGrid.append(state);
 }
@@ -345,12 +345,13 @@ function updateCategoryCounts() {
   }
 }
 
-function formatUpdateDate(value) {
+function formatUpdateTime(value) {
   return new Intl.DateTimeFormat("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
-    timeZone: "UTC",
+    hour: "numeric",
+    minute: "2-digit",
   }).format(new Date(value));
 }
 
@@ -388,10 +389,10 @@ function renderRecentUpdates() {
     const meta = document.createElement("div");
     meta.className = "update-meta";
     const message = document.createElement("span");
-    message.textContent = `${item.count} ${item.count === 1 ? "PDF" : "PDFs"} added to ${categoryLabels[item.category]}`;
+    message.textContent = `${item.count} ${item.count === 1 ? "file" : "files"} added to ${categoryLabels[item.category]}`;
     const date = document.createElement("time");
     date.dateTime = item.updated;
-    date.textContent = formatUpdateDate(item.updated);
+    date.textContent = formatUpdateTime(item.updated);
     meta.append(message, date);
     update.append(meta);
     updateList.append(update);
