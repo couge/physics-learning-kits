@@ -1,12 +1,20 @@
-const libraryGrid = document.querySelector("#document-grid");
-const searchInput = document.querySelector("#search-input");
+const libraryGrid = document.querySelector("#category-list");
 const resultCount = document.querySelector("#result-count");
-const subjectFilters = document.querySelector("#subject-filters");
-const allFilter = document.querySelector('[data-subject="all"]');
+const categoryLinks = document.querySelectorAll("[data-category]");
+const categoryTitle = document.querySelector("#category-title");
+const updateList = document.querySelector("#update-list");
 const uploadUrl = "https://github.com/couge/physics-learning-kits/upload/main/website/pdfs";
 
 let documents = [];
-let activeSubject = "all";
+let activeCategory = "";
+
+const categories = ["homework", "quiz", "exam"];
+const categoryLabels = {
+  homework: "Homework",
+  quiz: "Quiz",
+  exam: "Exam",
+};
+const categoryPassword = "lawrence&derick";
 
 const pdfIcon = `
   <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -30,34 +38,26 @@ const downloadIcon = `
 function isDocument(value) {
   return value
     && typeof value.title === "string"
+    && typeof value.category === "string"
+    && categories.includes(value.category)
     && typeof value.subject === "string"
     && typeof value.description === "string"
+    && (value.updated === undefined || (typeof value.updated === "string" && !Number.isNaN(Date.parse(value.updated))))
     && typeof value.file === "string"
     && value.file.startsWith("pdfs/")
     && value.file.toLowerCase().endsWith(".pdf")
     && !value.file.split("/").includes("..");
 }
 
-function makeFilter(subject) {
-  const button = document.createElement("button");
-  button.className = "filter-button";
-  button.type = "button";
-  button.dataset.subject = subject;
-  button.setAttribute("aria-pressed", "false");
-  button.textContent = subject;
-  button.addEventListener("click", () => {
-    activeSubject = subject;
-    updateFilterButtons();
-    renderDocuments();
-  });
-  return button;
-}
-
-function updateFilterButtons() {
-  for (const button of document.querySelectorAll(".filter-button")) {
-    const isActive = button.dataset.subject === activeSubject;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
+function updateCategoryLinks() {
+  for (const link of categoryLinks) {
+    const isActive = link.dataset.category === activeCategory;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
 }
 
@@ -108,46 +108,45 @@ function makeDocumentCard(item) {
   return card;
 }
 
-function renderEmptyState(isSearchEmpty) {
+function renderEmptyState() {
   const state = document.createElement("div");
   state.className = "empty-state";
   const mark = document.createElement("div");
   mark.className = "empty-state-mark";
   mark.setAttribute("aria-hidden", "true");
-  mark.textContent = isSearchEmpty ? "⌕" : "∑";
+  mark.textContent = "∑";
   const title = document.createElement("h3");
-  title.textContent = isSearchEmpty ? "No matches this time." : "The first page is yours to write.";
+  title.textContent = "No PDFs in this category yet.";
   const description = document.createElement("p");
-  description.textContent = isSearchEmpty
-    ? "Try a different search or choose another subject."
-    : "Add a PDF to the library through GitHub. Once it’s committed, list it in library.json and it will appear here.";
+  description.textContent = "Add a PDF to the library through GitHub, then list it under this category in library.json.";
   state.append(mark, title, description);
-  if (!isSearchEmpty) {
-    const link = document.createElement("a");
-    link.className = "button button-dark";
-    link.href = uploadUrl;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    link.innerHTML = `Add the first PDF ${downloadIcon}`;
-    state.append(link);
-  }
+  const link = document.createElement("a");
+  link.className = "button button-dark";
+  link.href = uploadUrl;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  link.innerHTML = `Add the first PDF ${downloadIcon}`;
+  state.append(link);
   libraryGrid.append(state);
 }
 
 function renderDocuments() {
-  const query = searchInput.value.trim().toLocaleLowerCase();
+  if (!activeCategory) {
+    libraryGrid.replaceChildren();
+    resultCount.textContent = "";
+    return;
+  }
+
   const filtered = documents.filter((item) => {
-    const matchesSubject = activeSubject === "all" || item.subject === activeSubject;
-    const searchable = `${item.title} ${item.subject} ${item.description}`.toLocaleLowerCase();
-    return matchesSubject && searchable.includes(query);
+    return item.category === activeCategory;
   });
 
   libraryGrid.replaceChildren();
-  resultCount.textContent = documents.length
+  resultCount.textContent = filtered.length
     ? `${filtered.length} ${filtered.length === 1 ? "RESOURCE" : "RESOURCES"}`
     : "";
   if (filtered.length === 0) {
-    renderEmptyState(Boolean(query) || documents.length > 0);
+    renderEmptyState();
     return;
   }
 
@@ -163,6 +162,82 @@ function showLoadError() {
   error.className = "empty-state";
   error.textContent = "The library could not be loaded. Please refresh the page or try again later.";
   libraryGrid.append(error);
+}
+
+function selectCategory(category) {
+  activeCategory = category;
+  categoryTitle.textContent = `${categoryLabels[category]} PDFs`;
+  updateCategoryLinks();
+  renderDocuments();
+}
+
+function requestCategory(event) {
+  event.preventDefault();
+  const category = event.currentTarget.dataset.category;
+  const enteredPassword = window.prompt(`Enter the password to open ${categoryLabels[category]}.`);
+  if (enteredPassword === null) {
+    return;
+  }
+  if (enteredPassword !== categoryPassword) {
+    window.alert("Incorrect password.");
+    return;
+  }
+  selectCategory(category);
+  document.querySelector("#category-list").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function updateCategoryCounts() {
+  for (const category of categories) {
+    const count = documents.filter((item) => item.category === category).length;
+    const countLabel = document.querySelector(`[data-category-count="${category}"]`);
+    countLabel.textContent = `${count} ${count === 1 ? "resource" : "resources"}`;
+  }
+}
+
+function formatUpdateDate(value) {
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(value));
+}
+
+function renderRecentUpdates() {
+  const recent = documents
+    .filter((item) => typeof item.updated === "string")
+    .sort((first, second) => Date.parse(second.updated) - Date.parse(first.updated))
+    .slice(0, 3);
+
+  updateList.replaceChildren();
+  if (recent.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "update-empty";
+    empty.textContent = "No recent updates yet.";
+    updateList.append(empty);
+    return;
+  }
+
+  for (const item of recent) {
+    const update = document.createElement("article");
+    update.className = "update-item";
+
+    const meta = document.createElement("div");
+    meta.className = "update-meta";
+    const category = document.createElement("span");
+    category.textContent = categoryLabels[item.category];
+    const date = document.createElement("time");
+    date.dateTime = item.updated;
+    date.textContent = formatUpdateDate(item.updated);
+    meta.append(category, date);
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    const description = document.createElement("p");
+    description.textContent = item.description;
+    update.append(meta, title, description);
+    updateList.append(update);
+  }
 }
 
 async function loadLibrary() {
@@ -182,8 +257,8 @@ async function loadLibrary() {
     }
 
     documents = data;
-    const subjects = [...new Set(documents.map((item) => item.subject))].sort();
-    subjectFilters.replaceChildren(...subjects.map(makeFilter));
+    updateCategoryCounts();
+    renderRecentUpdates();
     renderDocuments();
   } catch (error) {
     console.error("Unable to load the PDF library:", error);
@@ -191,18 +266,8 @@ async function loadLibrary() {
   }
 }
 
-allFilter.addEventListener("click", () => {
-  activeSubject = "all";
-  updateFilterButtons();
-  renderDocuments();
-});
-
-searchInput.addEventListener("input", renderDocuments);
-document.addEventListener("keydown", (event) => {
-  if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
-    event.preventDefault();
-    searchInput.focus();
-  }
-});
+for (const link of categoryLinks) {
+  link.addEventListener("click", requestCategory);
+}
 
 loadLibrary();
