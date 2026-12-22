@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "title": "Physics Around Us: Questions",
+    "category": "quiz",
+    "subcategory": "chapter-0",
+    "subject": "Physics Intuition",
+    "description": "Twenty no-calculation questions for complete beginners, using everyday situations to check intuition and logical thinking.",
+    "file": "pdfs/physics-intuition-questions.pdf",
+    "size": "5 pages",
+    "updated": "2026-12-22"
+  },
+  {
+    "title": "Physics Around Us: Answer Key",
+    "category": "quiz",
+    "subcategory": "chapter-0",
+    "subject": "Physics Intuition",
+    "description": "The answer key and short explanations for the Physics Around Us questions.",
+    "file": "pdfs/physics-intuition-answers.pdf",
+    "size": "2 pages",
+    "updated": "2026-12-22"
+  }
+]

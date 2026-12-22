@@ -16,7 +16,7 @@
       rel="stylesheet"
     >
     <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
+    <script src="app.js?v=20261222-3" defer></script>
   </head>
   <body id="top">
     <header class="site-header">
@@ -32,6 +32,7 @@
         <span>PHYSICS<span class="brand-light">LIBRARY</span></span>
       </a>
       <nav class="header-nav" aria-label="Main navigation">
+        <a href="#top">Home</a>
         <a href="#library">Library</a>
         <a href="#about">About</a>
       </nav>
@@ -116,12 +117,19 @@
 
         <div class="library-toolbar">
           <p class="category-title" id="category-title">Choose a category to view its contents.</p>
+          <label class="subcategory-filter" id="subcategory-filter" hidden>
+            <span>Chapter</span>
+            <select id="subcategory-select" aria-label="Filter by Young & Freedman chapter">
+              <option value="">All chapters</option>
+            </select>
+          </label>
         </div>
 
         <p class="result-count" id="result-count" aria-live="polite"></p>
         <div class="document-grid" id="category-list" aria-live="polite">
           <div class="loading-state">Gathering the collection<span class="loading-dots">...</span></div>
         </div>
+        <nav class="resource-tabs" id="resource-tabs" aria-label="Resource pages" hidden></nav>
       </section>
 
       <section class="about-section" id="about" aria-labelledby="about-title">
