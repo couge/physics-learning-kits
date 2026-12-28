@@ -1,5 +1,25 @@
 [
   {
+    "title": "Introduction Homework: Measuring the World",
+    "category": "homework",
+    "subcategory": "chapter-0",
+    "subject": "Introduction",
+    "description": "Thirty beginner-friendly questions on the Introduction, covering units, scale, measurement, and everyday reasoning.",
+    "file": "pdfs/introduction-homework.pdf",
+    "size": "9 pages",
+    "updated": "2026-12-28T14:48:00-05:00"
+  },
+  {
+    "title": "Introduction Homework: Answer Key",
+    "category": "homework",
+    "subcategory": "chapter-0",
+    "subject": "Introduction",
+    "description": "The answer key for the Introduction homework on measuring the world.",
+    "file": "pdfs/introduction-homework-answers.pdf",
+    "size": "2 pages",
+    "updated": "2026-12-28T14:48:00-05:00"
+  },
+  {
     "title": "Physics Around Us: Questions",
     "category": "quiz",
     "subcategory": "chapter-0",
